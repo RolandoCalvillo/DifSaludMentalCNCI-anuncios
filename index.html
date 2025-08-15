@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablón de Anuncios de Salud Mental</title>
+    <!-- Use Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('https://i.ibb.co/WWG2R6MP/psychology-background-oddrfg1anvczsgbm.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #374151;
+        }
+        /* Custom colors for the design */
+        :root {
+            --color-blue: #2a6aff;
+            --color-orange: #ff8500;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-blue': {
+                            DEFAULT: 'var(--color-blue)',
+                            500: 'var(--color-blue)',
+                            600: '#265ce6', /* Slightly darker shade for hover effect */
+                        },
+                        'custom-orange': {
+                            DEFAULT: 'var(--color-orange)',
+                            500: 'var(--color-orange)',
+                            600: '#e67800', /* Slightly darker shade for hover effect */
+                        },
+                    }
+                }
+            }
+        }
+
+        // Function to create a Google Calendar URL
+        function createGoogleCalendarUrl(title, date, time) {
+            const startDate = date.replace(/-/g, '') + 'T' + time.replace(/:/g, '') + '00';
+            // Assumes a 1-hour duration for the event
+            const endDate = new Date(new Date(date + 'T' + time).getTime() + 60 * 60 * 1000).toISOString().replace(/[:-]/g, '').slice(0, 15) + 'Z';
+            const details = `¡Te esperamos en este evento de salud mental!`;
+            const url = new URL('https://www.google.com/calendar/render');
+            url.searchParams.set('action', 'TEMPLATE');
+            url.searchParams.set('text', title);
+            url.searchParams.set('dates', `${startDate}/${endDate}`);
+            url.searchParams.set('details', details);
+            return url.href;
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm p-4 md:p-6 mb-8">
+        <div class="container mx-auto flex items-center justify-center text-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
+                Universidad Virtual CNCI - Psiconecta
+                <br>
+                <span class="text-xl md:text-2xl text-indigo-600">Eventos de Difusión de Salud Mental</span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Webinars Section -->
+        <section id="webinars" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-900 mb-6">
+                Webinars de Difusión
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Webinar Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col overflow-hidden border-2 border-custom-blue">
+                    <img src="https://i.ibb.co/HDnJSXr9/Mi-rcoles-20-de-agosto.png" alt="Cartel del Webinar 1" class="w-full h-auto object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-custom-blue mb-2">Ansiedad y Estrés en el Trabajo</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            <span class="font-medium text-gray-700">Fecha:</span> 15 de septiembre de 2025
+                            <br>
+                            <span class="font-medium text-gray-700">Hora:</span> 18:00 (CDT)
+                        </p>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Aprende a identificar las causas del estrés laboral y desarrolla herramientas prácticas para gestionarlo de manera efectiva.
+                        </p>
+                        <div class="flex flex-col space-y-2 mt-auto">
+                            <!-- Pre-registration and Access Buttons -->
+                            <a href="#" class="block w-full text-center bg-custom-blue-500 text-white py-2 px-4 rounded-full font-semibold hover:bg-custom-blue-600 transition-colors duration-200">
+                                Pre-registro
+                            </a>
+                            <a href="#" class="block w-full text-center bg-gray-300 text-gray-800 py-2 px-4 rounded-full font-semibold hover:bg-gray-400 transition-colors duration-200">
+                                Acceso a la Sesión
+                            </a>
+                            <!-- Google Calendar Button -->
+                            <a href="#" onclick="this.href=createGoogleCalendarUrl('Ansiedad y Estrés en el Trabajo', '2025-09-15', '18:00')" target="_blank" class="block w-full text-center bg-gray-200 text-gray-700 py-2 px-4 rounded-full font-semibold hover:bg-gray-300 transition-colors duration-200">
+                                Agendar en Google Calendar
+                            </a>
+                            <!-- Social Media Share Buttons -->
+                            <div class="flex justify-center space-x-4 mt-2">
+                                <a href="https://wa.me/?text=¡No te pierdas este evento! Webinar: Ansiedad y Estrés en el Trabajo. Más info aquí: https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-green-500 transition-colors duration-200"><i class="fab fa-whatsapp text-2xl"></i></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-blue-600 transition-colors duration-200"><i class="fab fa-facebook text-2xl"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" class="text-gray-500 hover:text-pink-600 transition-colors duration-200"><i class="fab fa-instagram text-2xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Webinar Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col overflow-hidden border-2 border-custom-blue">
+                    <img src="https://i.ibb.co/HDnJSXr9/Mi-rcoles-20-de-agosto.png" alt="Cartel del Webinar 2" class="w-full h-auto object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-custom-blue mb-2">Resiliencia y Crecimiento Personal</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            <span class="font-medium text-gray-700">Fecha:</span> 20 de septiembre de 2025
+                            <br>
+                            <span class="font-medium text-gray-700">Hora:</span> 10:00 (CDT)
+                        </p>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Descubre cómo fortalecer tu capacidad de recuperación ante la adversidad y transforma los desafíos en oportunidades de crecimiento.
+                        </p>
+                        <div class="flex flex-col space-y-2 mt-auto">
+                             <a href="#" class="block w-full text-center bg-custom-blue-500 text-white py-2 px-4 rounded-full font-semibold hover:bg-custom-blue-600 transition-colors duration-200">
+                                Pre-registro
+                            </a>
+                            <a href="#" class="block w-full text-center bg-gray-300 text-gray-800 py-2 px-4 rounded-full font-semibold hover:bg-gray-400 transition-colors duration-200">
+                                Acceso a la Sesión
+                            </a>
+                            <a href="#" onclick="this.href=createGoogleCalendarUrl('Resiliencia y Crecimiento Personal', '2025-09-20', '10:00')" target="_blank" class="block w-full text-center bg-gray-200 text-gray-700 py-2 px-4 rounded-full font-semibold hover:bg-gray-300 transition-colors duration-200">
+                                Agendar en Google Calendar
+                            </a>
+                             <div class="flex justify-center space-x-4 mt-2">
+                                <a href="https://wa.me/?text=¡No te pierdas este evento! Webinar: Resiliencia y Crecimiento Personal. Más info aquí: https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-green-500 transition-colors duration-200"><i class="fab fa-whatsapp text-2xl"></i></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-blue-600 transition-colors duration-200"><i class="fab fa-facebook text-2xl"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" class="text-gray-500 hover:text-pink-600 transition-colors duration-200"><i class="fab fa-instagram text-2xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Webinar Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col overflow-hidden border-2 border-custom-blue">
+                    <img src="https://i.ibb.co/HDnJSXr9/Mi-rcoles-20-de-agosto.png" alt="Cartel del Webinar 3" class="w-full h-auto object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-custom-blue mb-2">Mindfulness y Meditación para el Bienestar</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            <span class="font-medium text-gray-700">Fecha:</span> 25 de septiembre de 2025
+                            <br>
+                            <span class="font-medium text-gray-700">Hora:</span> 19:30 (CDT)
+                        </p>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Introducción a las técnicas de mindfulness para reducir el estrés, mejorar la concentración y vivir con mayor conciencia.
+                        </p>
+                        <div class="flex flex-col space-y-2 mt-auto">
+                             <a href="#" class="block w-full text-center bg-custom-blue-500 text-white py-2 px-4 rounded-full font-semibold hover:bg-custom-blue-600 transition-colors duration-200">
+                                Pre-registro
+                            </a>
+                            <a href="#" class="block w-full text-center bg-gray-300 text-gray-800 py-2 px-4 rounded-full font-semibold hover:bg-gray-400 transition-colors duration-200">
+                                Acceso a la Sesión
+                            </a>
+                            <a href="#" onclick="this.href=createGoogleCalendarUrl('Mindfulness y Meditación para el Bienestar', '2025-09-25', '19:30')" target="_blank" class="block w-full text-center bg-gray-200 text-gray-700 py-2 px-4 rounded-full font-semibold hover:bg-gray-300 transition-colors duration-200">
+                                Agendar en Google Calendar
+                            </a>
+                             <div class="flex justify-center space-x-4 mt-2">
+                                <a href="https://wa.me/?text=¡No te pierdas este evento! Webinar: Mindfulness y Meditación para el Bienestar. Más info aquí: https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-green-500 transition-colors duration-200"><i class="fab fa-whatsapp text-2xl"></i></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-blue-600 transition-colors duration-200"><i class="fab fa-facebook text-2xl"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" class="text-gray-500 hover:text-pink-600 transition-colors duration-200"><i class="fab fa-instagram text-2xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Workshops Section -->
+        <section id="talleres">
+            <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-900 mb-6">
+                Talleres Psicológicos
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Workshop Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col overflow-hidden border-2 border-custom-orange">
+                    <img src="https://i.ibb.co/HDnJSXr9/Mi-rcoles-20-de-agosto.png" alt="Cartel del Taller 1" class="w-full h-auto object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-custom-orange mb-2">Taller: Inteligencia Emocional</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            <span class="font-medium text-gray-700">Fecha:</span> 5 de octubre de 2025
+                            <br>
+                            <span class="font-medium text-gray-700">Hora:</span> 16:00 (CDT)
+                        </p>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Explora tus emociones y aprende a gestionarlas de forma constructiva para mejorar tus relaciones interpersonales.
+                        </p>
+                        <div class="flex flex-col space-y-2 mt-auto">
+                            <a href="#" class="block w-full text-center bg-custom-orange-500 text-white py-2 px-4 rounded-full font-semibold hover:bg-custom-orange-600 transition-colors duration-200">
+                                Pre-registro
+                            </a>
+                            <a href="#" class="block w-full text-center bg-gray-300 text-gray-800 py-2 px-4 rounded-full font-semibold hover:bg-gray-400 transition-colors duration-200">
+                                Acceso a la Sesión
+                            </a>
+                            <a href="#" onclick="this.href=createGoogleCalendarUrl('Taller: Inteligencia Emocional', '2025-10-05', '16:00')" target="_blank" class="block w-full text-center bg-gray-200 text-gray-700 py-2 px-4 rounded-full font-semibold hover:bg-gray-300 transition-colors duration-200">
+                                Agendar en Google Calendar
+                            </a>
+                             <div class="flex justify-center space-x-4 mt-2">
+                                <a href="https://wa.me/?text=¡No te pierdas este evento! Taller: Inteligencia Emocional. Más info aquí: https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-green-500 transition-colors duration-200"><i class="fab fa-whatsapp text-2xl"></i></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-blue-600 transition-colors duration-200"><i class="fab fa-facebook text-2xl"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" class="text-gray-500 hover:text-pink-600 transition-colors duration-200"><i class="fab fa-instagram text-2xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col overflow-hidden border-2 border-custom-orange">
+                    <img src="https://i.ibb.co/HDnJSXr9/Mi-rcoles-20-de-agosto.png" alt="Cartel del Taller 2" class="w-full h-auto object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-custom-orange mb-2">Taller: Mejora de la Autoestima</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            <span class="font-medium text-gray-700">Fecha:</span> 12 de octubre de 2025
+                            <br>
+                            <span class="font-medium text-gray-700">Hora:</span> 17:00 (CDT)
+                        </p>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Construye una visión positiva de ti mismo y desarrolla la confianza necesaria para alcanzar tus metas personales.
+                        </p>
+                        <div class="flex flex-col space-y-2 mt-auto">
+                            <a href="#" class="block w-full text-center bg-custom-orange-500 text-white py-2 px-4 rounded-full font-semibold hover:bg-custom-orange-600 transition-colors duration-200">
+                                Pre-registro
+                            </a>
+                            <a href="#" class="block w-full text-center bg-gray-300 text-gray-800 py-2 px-4 rounded-full font-semibold hover:bg-gray-400 transition-colors duration-200">
+                                Acceso a la Sesión
+                            </a>
+                            <a href="#" onclick="this.href=createGoogleCalendarUrl('Taller: Mejora de la Autoestima', '2025-10-12', '17:00')" target="_blank" class="block w-full text-center bg-gray-200 text-gray-700 py-2 px-4 rounded-full font-semibold hover:bg-gray-300 transition-colors duration-200">
+                                Agendar en Google Calendar
+                            </a>
+                             <div class="flex justify-center space-x-4 mt-2">
+                                <a href="https://wa.me/?text=¡No te pierdas este evento! Taller: Mejora de la Autoestima. Más info aquí: https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-green-500 transition-colors duration-200"><i class="fab fa-whatsapp text-2xl"></i></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=https://tu-sitio-web.com" target="_blank" class="text-gray-500 hover:text-blue-600 transition-colors duration-200"><i class="fab fa-facebook text-2xl"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" class="text-gray-500 hover:text-pink-600 transition-colors duration-200"><i class="fab fa-instagram text-2xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white p-4 md:p-6 mt-8">
+        <div class="container mx-auto text-center text-sm">
+            <p>&copy; 2025 Salud Mental Digital. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
